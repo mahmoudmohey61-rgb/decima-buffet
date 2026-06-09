@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Office Buffet - Decima Egypt</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1200&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .company-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #a31d1d;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .company-subtitle {
+            font-size: 12px;
+            color: #cdcdcd;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: #f5f5f7;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #cdcdcd;
+            font-weight: 500;
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        select:focus, input[type="text"]:focus {
+            border-color: #a31d1d;
+            box-shadow: 0 0 10px rgba(163, 29, 29, 0.5);
+        }
+
+        select option {
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #a31d1d;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(163, 29, 29, 0.4);
+        }
+
+        button:hover {
+            background: #bd2424;
+            transform: translateY(-2px);
+        }
+
+        .status-container {
+            margin-top: 15px;
+            padding: 20px;
+            border-radius: 12px;
+            background: rgba(40, 167, 69, 0.25);
+            border: 2px solid #28a745;
+            color: #fff;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 0.5s ease;
+            text-align: center;
+        }
+
+        .status-container h3 {
+            color: #28a745;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="company-title">Decima</div>
+        <div class="company-subtitle">Egypt</div>
+
+        <h2>Order Your Drink ☕</h2>
+
+        <div class="form-group">
+            <label for="employee">Employee Name:</label>
+            <select id="employee">
+                <option value="" disabled selected>-- Choose your name --</option>
+                <option value="Ahmed Tawfik">Ahmed Tawfik</option>
+                <option value="Ahmed Mazen">Ahmed Mazen</option>
+                <option value="Amira Gamal">Amira Gamal</option>
+                <option value="Tarek Metwally">Tarek Metwally</option>
+                <option value="Sherif El-Washihi">Sherif El-Washihi</option>
+                <option value="Mohamed Hamed">Mohamed Hamed</option>
+                <option value="Nourhan Abo El-Majd">Nourhan Abo El-Majd</option>
+                <option value="Reem El-Naggar">Reem El-Naggar</option>
+                <option value="Hend Ahmed">Hend Ahmed</option>
+                <option value="Mina Khalil">Mina Khalil</option>
+                <option value="Shehab Sherif">Shehab Sherif</option>
+                <option value="Ahmed Abbas">Ahmed Abbas</option>
+                <option value="Naji">Naji</option>
+                <option value="Ziad Ali">Ziad Ali</option>
+                <option value="Mohamed El-Hadidi">Mohamed El-Hadidi</option>
+                <option value="Mahmoud Mohie">Mahmoud Mohie</option>
+                <option value="Khaled Radwan">Khaled Radwan</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="drink">Drink:</label>
+            <select id="drink">
+                <option value="" disabled selected>Choose Drink...</option>
+                <option value="Coffee">Coffee</option>
+                <option value="Tea">Tea</option>
+                <option value="Nescafe">Nescafe</option>
+                <option value="Espresso">Espresso</option>
+                <option value="Anise">Anise</option>
+                <option value="Hibiscus">Hibiscus</option>
+                <option value="Green Tea">Green Tea</option>
+                <option value="Water">Water</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Notes (e.g., Sugar, Milk preferences):</label>
+            <input type="text" id="notes" placeholder="e.g., Extra sugar, medium, with milk...">
+        </div>
+
+        <button id="sendBtn" onclick="sendOrder()">Send Order to Buffet 🚀</button>
+        
+        <div id="statusBox" class="status-container">
+            <h3>Done!</h3>
+            Your order has been sent to the buffet successfully ⏳
+        </div>
+    </div>
+
+    <script>
+        const BOT_TOKEN = '8624798723:AAHB6N7Spcse3e2DaWl_WpNNWHKiiT0oSJ0';
+        const CHAT_ID = '-1003906905012'; 
+
+        const translateEmployee = {
+            "Ahmed Tawfik": "أحمد توفيق",
+            "Ahmed Mazen": "أحمد مازن",
+            "Amira Gamal": "أميرة جمال",
+            "Tarek Metwally": "طارق متولي",
+            "Sherif El-Washihi": "شريف الوشيحي",
+            "Mohamed Hamed": "محمد حامد",
+            "Nourhan Abo El-Majd": "نورهان أبو المجد",
+            "Reem El-Naggar": "ريم النجار",
+            "Hend Ahmed": "هند أحمد",
+            "Mina Khalil": "مينا خليل",
+            "Shehab Sherif": "شهاب شريف",
+            "Ahmed Abbas": "أحمد عباس",
+            "Naji": "ناجي",
+            "Ziad Ali": "زياد علي",
+            "Mohamed El-Hadidi": "محمد الحديدي",
+            "Mahmoud Mohie": "محمود محيي",
+            "Khaled Radwan": "خالد رضوان"
+        };
+
+        const translateDrink = {
+            "Coffee": "قهوة",
+            "Tea": "شاي",
+            "Nescafe": "نسكافيه",
+            "Espresso": "إسبريسو",
+            "Anise": "يانسون",
+            "Hibiscus": "كركديه",
+            "Green Tea": "شاي أخضر",
+            "Water": "مياه"
+        };
+
+        async function sendOrder() {
+            const employeeEng = document.getElementById('employee').value;
+            const drinkEng = document.getElementById('drink').value;
+            const notes = document.getElementById('notes').value || 'بدون ملاحظات';
+            const sendBtn = document.getElementById('sendBtn');
+            const statusBox = document.getElementById('statusBox');
+
+            if (!employeeEng || !drinkEng) {
+                alert('Please select your name and drink first! 😉');
+                return;
+            }
+
+            sendBtn.disabled = true;
+            sendBtn.innerText = 'Sending...';
+
+            const employeeAr = translateEmployee[employeeEng] || employeeEng;
+            const drinkAr = translateDrink[drinkEng] || drinkEng;
+
+            const textMessage = `🔔 *طلب مشروب جديد في البوفيه* 🔔\n\n👤 *الموظف:* ${employeeAr}\n☕ *المشروب:* ${drinkAr}\n📝 *ملاحظات:* ${notes}`;
+            
+            const replyMarkup = {
+                inline_keyboard: [[
+                    { text: "جاري التحضير ☕", callback_data: `preparing_order` }
+                ]]
+            };
+
+            const telegramUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+            try {
+                const response = await fetch(telegramUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: textMessage,
+                        parse_mode: 'Markdown',
+                        reply_markup: replyMarkup
+                    })
+                });
+
+                const resData = await response.json();
+
+                if (response.ok && resData.ok) {
+                    sendBtn.style.display = 'none';
+                    statusBox.style.display = 'block';
+                } else {
+                    alert(`Telegram Error: ${resData.description}`);
+                    sendBtn.disabled = false;
+                    sendBtn.innerText = 'Send Order to Buffet 🚀';
+                }
+            } catch (error) {
+                alert('Connection failed, please try again!');
+                sendBtn.disabled = false;
+                sendBtn.innerText = 'Send Order to Buffet 🚀';
+            }
+        }
+    </script>
+</body>
+</html>
